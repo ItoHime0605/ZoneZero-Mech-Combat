@@ -79,3 +79,13 @@ java -cp build/classes zonezero.mechcombat.capsule.CapsuleDiskStoreTest
 - 純 Java 測試 Ledger 21、Disk 7、Coordinator 25、DeployPlanner 9、SafetyPolicy 14，共 76 項通過。
 - Java 21 透過編譯測試 stubs 離線編譯，JAR ZIP 校驗成功；除了 MechCapsuleItem / MechCreativeTabs，原 0.3.4 戰鬥、維修類別未修改。沒有完成 NeoForge 實機啟動、Sable 反序列化與雙腿／箱子內容還原測試。
 - 尚欠：安全 Sable restore 介面、原 plot 位置重映射、實際世界碰撞／乘客檢查、物品唯一 token、地面收納終端及 GUI。
+
+## 2026-11-15 — v0.3.6-alpha DecorationAudit TEST
+- 0.3.5 已保存的整個 Sable 多結構方塊/方塊實體快照繼續保留。
+- 新增 `SableDecorationSnapshot`: server-side 非破壞性掃描每個子結構世界空間包圍盒附近的 Painting, ItemFrame/GlowItemFrame, ArmorStand, Display 與其它非生物實體；保存候選 Entity NBT、UUID、鄰近子結構 UUID、世界/反算局部座標。
+- 新增 `DecorationRecordGuard`: 拒絕重複 UUID、無 NBT、超過 256 個候選實體；25 個獨立斷言通過。
+- 0.3.6 NBT format=2，加入 linked_member_manifest、nearby_decoration_candidates_unverified、attachment_audit_scope 和 attachment_relation_verified=0。
+- 右鍵顯示候選數量分類；蹲下右鍵只讀備份，原機甲與全部周邊實體保持不變。16 MiB 壓縮存檔限制與舊版核對保留。
+- 嚴格聲明：`WORLD_PROXIMITY_UNVERIFIED` 不是附著關係；Sable plot-space 中的額外實體儲存尚未驗證，無法宣稱百分百涵蓋裝飾。
+- **不啟用實際收納/部署/實體還原**，也沒有放地上的 GUI。原版維修、14 點裝甲、HUD、腿部踩踏和創造分頁類別二進位原封不動。
+- Java 21 離線 stub 編譯及 JAR ZIP 校驗通過，**尚未完成正式 NeoForge 遊戲內測試**。
