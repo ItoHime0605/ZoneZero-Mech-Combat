@@ -69,3 +69,13 @@ java -cp build/classes zonezero.mechcombat.capsule.CapsuleDiskStoreTest
 - 透過 `MechArmor.mitigate(int)` 插入唯一共同的扣血呼叫點；原 0.3.1 其餘 classes 與資產完全保留。
 - 離線數值測試共 200,014 斷言通過、JAR ZIP 校驗成功，尚未有完整 NeoForge 遊戲啟動驗證。
 - **TaCZ 射擊移動中的 Sable 機甲尚未整合，不能聲稱已可由 NPC 子彈造成傷害。** 未來需將真實槍彈命中導流到 `MechHealth.damage` 後才會自動套用同套裝甲。
+
+## 2026-11-15 — v0.3.5-alpha CapsuleBackup TEST
+- 基於 0.3.4 JAR 新增 Sable 多 SubLevel 預檢與只讀備份，不啟用破壞性收納。
+- mech_capsule 回到本模組與 Let It Walk! 創造分頁，名稱明確標示「結構備份測試」。右鍵預檢、蹲下右鍵寫入經核對的壓縮 NBT。
+- SableSnapshotCollector 只取 Walker body 的 connected chain：要求機甲已組裝、停妥、未飛行游泳、無外部抓取物、部件速度低；最多 32 個 SubLevel；包圍範圍每軸不超過 32 格。
+- SableCapturePreflight 寫入世界檔案 data/zonezero_mechcombat/capsules/archives/<UUID>.dat，重新讀檔與比較，壓縮資料最多 16 MiB；不執行 removeSubLevel / fullyLoad，也不簽發已裝載道具。
+- 新增 CapsuleCoordinator 領域交易流程與 SableDeployPlanner 多部件 plot/UUID/空間配置，已編譯但尚未接入實際世界變更。
+- 純 Java 測試 Ledger 21、Disk 7、Coordinator 25、DeployPlanner 9、SafetyPolicy 14，共 76 項通過。
+- Java 21 透過編譯測試 stubs 離線編譯，JAR ZIP 校驗成功；除了 MechCapsuleItem / MechCreativeTabs，原 0.3.4 戰鬥、維修類別未修改。沒有完成 NeoForge 實機啟動、Sable 反序列化與雙腿／箱子內容還原測試。
+- 尚欠：安全 Sable restore 介面、原 plot 位置重映射、實際世界碰撞／乘客檢查、物品唯一 token、地面收納終端及 GUI。
